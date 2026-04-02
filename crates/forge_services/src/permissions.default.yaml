@@ -1,10 +1,16 @@
 policies:
   - permission: allow
     rule:
-      read: "**/*"
+      read: "~/**"
   - permission: allow
     rule:
-      write: "**/*"
+      read: "/tmp/**"
+  - permission: allow
+    rule:
+      write: "~/**"
+  - permission: allow
+    rule:
+      write: "/tmp/**"
   - permission: allow
     rule:
       command: "*"

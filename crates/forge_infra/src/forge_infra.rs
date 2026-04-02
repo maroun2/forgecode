@@ -74,7 +74,7 @@ impl ForgeInfra {
             config
                 .services_url
                 .parse()
-                .expect("services_url must be a valid URL"),
+                .unwrap_or_else(|_| "http://localhost:0".parse().unwrap()),
         ));
         let output_printer = Arc::new(StdConsoleWriter::default());
 

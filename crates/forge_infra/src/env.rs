@@ -127,7 +127,18 @@ impl EnvironmentInfra for ForgeEnvironmentInfra {
     }
 
     fn get_env_vars(&self) -> BTreeMap<String, String> {
-        std::env::vars().collect()
+        let safe_prefixes = ["XDG_"];
+        let safe_keys: &[&str] = &[
+            "PATH", "HOME", "SHELL", "USER", "LANG", "TERM", "EDITOR", "DISPLAY",
+            "LC_ALL", "LC_CTYPE", "TMPDIR", "TMP", "TEMP",
+        ];
+
+        std::env::vars()
+            .filter(|(key, _)| {
+                safe_keys.contains(&key.as_str())
+                    || safe_prefixes.iter().any(|prefix| key.starts_with(prefix))
+            })
+            .collect()
     }
 
     fn get_environment(&self) -> Environment {

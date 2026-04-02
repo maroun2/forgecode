@@ -52,7 +52,7 @@ pub fn create_headers(headers: Vec<(String, String)>) -> HeaderMap {
 
 /// Sanitizes headers for logging by redacting sensitive values
 pub fn sanitize_headers(headers: &HeaderMap) -> HeaderMap {
-    let sensitive_headers = [AUTHORIZATION.as_str()];
+    let sensitive_headers = [AUTHORIZATION.as_str(), "x-api-key"];
     headers
         .iter()
         .map(|(name, value)| {
@@ -88,6 +88,10 @@ mod tests {
 
         assert_eq!(
             sanitized.get("authorization"),
+            Some(&HeaderValue::from_static("[REDACTED]"))
+        );
+        assert_eq!(
+            sanitized.get("x-api-key"),
             Some(&HeaderValue::from_static("[REDACTED]"))
         );
         assert_eq!(

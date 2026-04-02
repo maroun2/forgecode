@@ -1,10 +1,16 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(
-    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq, Hash, Debug,
+    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq, Hash,
 )]
 #[serde(transparent)]
 pub struct ApiKey(String);
+
+impl std::fmt::Debug for ApiKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
 
 impl std::fmt::Display for ApiKey {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -38,25 +44,42 @@ pub fn truncate_key(key: &str) -> String {
 }
 
 #[derive(
-    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq, Debug,
+    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq,
 )]
 #[serde(transparent)]
 pub struct AuthorizationCode(String);
 
+impl std::fmt::Debug for AuthorizationCode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
 #[derive(
-    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq, Debug,
+    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq,
 )]
 #[serde(transparent)]
 pub struct DeviceCode(String);
 
+impl std::fmt::Debug for DeviceCode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
 #[derive(
-    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq, Debug,
+    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq,
 )]
 #[serde(transparent)]
 pub struct PkceVerifier(String);
 
+impl std::fmt::Debug for PkceVerifier {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
 #[derive(
-    Debug,
     Clone,
     PartialEq,
     Eq,
@@ -70,11 +93,23 @@ pub struct PkceVerifier(String);
 #[serde(transparent)]
 pub struct URLParam(String);
 
+impl std::fmt::Debug for URLParam {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "URLParam({})", self.0)
+    }
+}
+
 #[derive(
-    Debug, Clone, PartialEq, Eq, Serialize, Deserialize, derive_more::Deref, derive_more::From,
+    Clone, PartialEq, Eq, Serialize, Deserialize, derive_more::Deref, derive_more::From,
 )]
 #[serde(transparent)]
 pub struct URLParamValue(String);
+
+impl std::fmt::Debug for URLParamValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
 
 /// A URL parameter specification with its name and optional preset options.
 ///
@@ -121,24 +156,41 @@ impl From<String> for URLParamSpec {
     derive_more::From,
     derive_more::Display,
     derive_more::Deref,
-    Debug,
     PartialEq,
     Eq,
 )]
 #[serde(transparent)]
 pub struct UserCode(String);
 
+impl std::fmt::Debug for UserCode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
 #[derive(
-    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq, Debug,
+    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq,
 )]
 #[serde(transparent)]
 pub struct State(String);
 
+impl std::fmt::Debug for State {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
+
 #[derive(
-    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq, Debug,
+    Clone, Serialize, Deserialize, derive_more::From, derive_more::Deref, PartialEq, Eq,
 )]
 #[serde(transparent)]
 pub struct RefreshToken(String);
+
+impl std::fmt::Debug for RefreshToken {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
 
 #[derive(
     Clone,
@@ -149,7 +201,12 @@ pub struct RefreshToken(String);
     derive_more::Deref,
     PartialEq,
     Eq,
-    Debug,
 )]
 #[serde(transparent)]
 pub struct AccessToken(String);
+
+impl std::fmt::Debug for AccessToken {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("[REDACTED]")
+    }
+}
